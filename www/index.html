@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>localhost — Rust HTTP server</title>
+<link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<main>
+<h1>localhost</h1>
+<p>A single-threaded, epoll-driven HTTP/1.1 server written in Rust.</p>
+<ul>
+  <li><a href="/docs/">Directory listing</a> (autoindex on)</li>
+  <li><a href="/upload.html">Upload / delete files</a> (POST multipart, DELETE)</li>
+  <li><a href="/cgi-bin/hello.py?name=Rust">CGI GET</a> &middot; <a href="/cgi-bin/form.html">CGI POST form</a></li>
+  <li><a href="/session">Cookies &amp; sessions</a></li>
+  <li><a href="/old-page">Redirect</a> (301 to /docs/)</li>
+  <li><a href="/does-not-exist">Custom 404 page</a> &middot; <a href="/uploads/../index.html">403 (traversal)</a></li>
+  <li><a href="/cgi-bin/slow.py">CGI timeout demo</a> (sleeps longer than cgi_timeout, gives 504)</li>
+</ul>
+</main>
+</body>
+</html>

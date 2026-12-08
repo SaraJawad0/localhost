@@ -1,0 +1,19 @@
+[package]
+name = "localhost"
+version = "0.1.0"
+edition = "2021"
+description = "A single-threaded, epoll-based HTTP/1.1 server written in Rust"
+
+[lib]
+name = "localhost"
+path = "src/lib.rs"
+
+[[bin]]
+name = "localhost"
+path = "src/main.rs"
+
+[dependencies]
+libc = "0.2"
+
+[profile.release]
+opt-level = 3

@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><meta charset="utf-8"><title>Upload</title><link rel="stylesheet" href="/static/style.css"></head>
+<body><main>
+<h1>Upload</h1>
+<form action="/uploads" method="post" enctype="multipart/form-data">
+  <input type="file" name="file" multiple> <button>Upload</button>
+</form>
+<h2>Files</h2>
+<ul id="files"></ul>
+<script>
+async function refresh() {
+  const html = await (await fetch('/uploads/')).text();
+  const doc = new DOMParser().parseFromString(html, 'text/html');
+  const ul = document.getElementById('files'); ul.innerHTML = '';
+  doc.querySelectorAll('li a').forEach(a => {
+    const href = a.getAttribute('href');
+    if (href === '../' || href.endsWith('/')) return;
+    const li = document.createElement('li');
+    li.innerHTML = '<a href="/uploads/' + href + '">' + a.textContent + '</a> ';
+    const b = document.createElement('button'); b.textContent = 'DELETE';
+    b.onclick = async () => { await fetch('/uploads/' + href, {method: 'DELETE'}); refresh(); };
+    li.appendChild(b); ul.appendChild(li);
+  });
+}
+refresh();
+</script>
+</main></body></html>
